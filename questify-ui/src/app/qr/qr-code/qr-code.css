@@ -1,0 +1,101 @@
+.qr-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1f2937;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.qr-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.hunt-title {
+  margin: 0 0 18px;
+  color: #6b7280;
+}
+
+.qr-content {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-image {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.instruction {
+  margin: 16px 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.download-button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.download-button:hover {
+  background: #1d4ed8;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.show-qr-btn {
+  margin: 12px 0;
+  padding: 9px 14px;
+  border: 1px solid #ded7ff;
+  border-radius: 10px;
+  background: #f5f1ff;
+  color: #6848d8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qr-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 20, 40, 0.55);
+}
+
+.qr-popup {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.qr-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}

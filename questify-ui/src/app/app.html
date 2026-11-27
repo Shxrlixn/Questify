@@ -1,0 +1,302 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">Q</span>
+      <span>questify<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a class="active" href="#explore">Explore</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+
+    <button class="profile-button" aria-label="Profile">✦</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="live-dot"></span> YOUR CITY, UNLOCKED
+        </div>
+
+        <h1>Ordinary places.<br /><span>Extraordinary</span> adventures.</h1>
+
+        <p>
+          Follow clues, discover hidden gems, and turn your next outing into
+          a story worth telling.
+        </p>
+
+        <a class="primary-button" href="#explore">
+          Find your next adventure <span>↗</span>
+        </a>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of a treasure map">
+        <div class="sun"></div>
+
+        <div class="map-card">
+          <div class="map-line"></div>
+          <span class="map-pin pin-one">✦</span>
+          <span class="map-pin pin-two">⌖</span>
+          <span class="map-pin pin-three">★</span>
+          <span class="map-label label-one">START HERE</span>
+          <span class="map-label label-two">?</span>
+        </div>
+
+        <div class="floating-note">
+          Your next story<br /><strong>starts nearby.</strong>
+        </div>
+
+        <span class="sparkle sparkle-one">✳</span>
+        <span class="sparkle sparkle-two">✦</span>
+      </div>
+    </section>
+
+    <section class="explore-section" id="explore">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">PICK YOUR PATH</div>
+          <h2>Adventures around you</h2>
+        </div>
+
+        <span class="adventure-count">
+          {{ filteredAdventures.length }} adventures
+        </span>
+      </div>
+
+      <div class="toolbar">
+        <div class="category-list">
+          <button
+            *ngFor="let category of categories"
+            [class.selected]="activeCategory === category"
+            (click)="activeCategory = category"
+          >
+            {{ category }}
+          </button>
+        </div>
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input
+            type="search"
+            placeholder="Search adventures"
+            [(ngModel)]="searchTerm"
+          />
+        </label>
+      </div>
+
+      <div class="adventure-grid">
+        <article
+          *ngFor="let adventure of filteredAdventures"
+          [ngClass]="['adventure-card', adventure.color]"
+        >
+          <div class="card-art">
+            <span class="card-icon">{{ adventure.icon }}</span>
+            <span class="card-category">{{ adventure.category }}</span>
+            <span class="art-orbit"></span>
+          </div>
+
+          <div class="card-content">
+            <div class="card-location">⌖ {{ adventure.location }}</div>
+            <h3>{{ adventure.title }}</h3>
+            <p>{{ adventure.description }}</p>
+
+            <div class="card-footer">
+              <span>
+                {{ adventure.clues }} clues <b>·</b> {{ adventure.duration }}
+              </span>
+
+              <button
+                (click)="startAdventure(adventure)"
+                aria-label="Start adventure"
+              >
+                ↗
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty-state" *ngIf="filteredAdventures.length === 0">
+          No adventures match that search. Try another word or category.
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-banner" id="how-it-works">
+      <div>
+        <div class="eyebrow">MADE FOR THE CURIOUS</div>
+        <h2>Make a day out of<br />the way you see the world.</h2>
+      </div>
+
+      <div class="banner-stamp">
+        GO<br />WONDER<br />✦
+      </div>
+    </section>
+  </main>
+
+  <!-- Adventure modal -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedAdventure"
+    (click)="closeAdventure()"
+  >
+    <section class="play-modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeAdventure()">×</button>
+
+      <div class="eyebrow">YOUR ADVENTURE</div>
+      <div class="modal-icon">{{ selectedAdventure.icon }}</div>
+
+      <h2>{{ selectedAdventure.title }}</h2>
+      <p>{{ selectedAdventure.description }}</p>
+
+      <button
+        class="show-qr-btn"
+        type="button"
+        (click)="showQrPopup = true"
+      >
+        Show QR Code
+      </button>
+
+      <!-- Loading the adventure -->
+      <div class="preview-clue" *ngIf="clueLoading && playerId === null">
+        <span>GETTING READY</span>
+        <p>Loading adventure...</p>
+      </div>
+
+      <!-- Player selection -->
+      <div *ngIf="!clueLoading && playerId === null" class="player-selection">
+        <h3>Who's playing?</h3>
+
+        <label class="answer-label" for="existing-player">
+          Choose an existing player
+        </label>
+
+        <select
+          id="existing-player"
+          class="answer-input"
+          [(ngModel)]="selectedPlayerId"
+        >
+          <option [ngValue]="null">Select a player</option>
+          <option *ngFor="let player of players" [ngValue]="player.id">
+            {{ player.displayName }}
+          </option>
+        </select>
+
+        <button
+          class="primary-button full-button"
+          (click)="selectExistingPlayer()"
+          [disabled]="selectedPlayerId === null"
+        >
+          Continue as selected player <span>→</span>
+        </button>
+
+        <div class="new-player-section">
+          <p>New here?</p>
+
+          <label class="answer-label" for="new-player-name">
+            Create a player name
+          </label>
+
+          <input
+            id="new-player-name"
+            class="answer-input"
+            [(ngModel)]="newPlayerName"
+            placeholder="Enter your display name..."
+            (keyup.enter)="createNewPlayer()"
+          />
+
+          <button
+            class="primary-button full-button"
+            (click)="createNewPlayer()"
+            [disabled]="!newPlayerName.trim()"
+          >
+            Create player <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clue gameplay -->
+      <div *ngIf="playerId !== null">
+        <div class="preview-clue">
+          <span *ngIf="!completed">
+            CLUE {{ currentClue?.order ?? currentClueIndex + 1 }}
+          </span>
+          <span *ngIf="completed">COMPLETED</span>
+
+          <p *ngIf="clueLoading">Checking your answer...</p>
+
+          <p *ngIf="!clueLoading && currentClue">
+            {{ currentClue.question }}
+          </p>
+
+          <p *ngIf="!clueLoading && !currentClue">
+            {{ feedback || 'No clue is available for this adventure yet.' }}
+          </p>
+        </div>
+
+        <ng-container *ngIf="!completed">
+          <label class="answer-label" for="answer">Your answer</label>
+
+          <input
+            id="answer"
+            class="answer-input"
+            [(ngModel)]="answer"
+            placeholder="Type your guess..."
+            (keyup.enter)="checkAnswer()"
+            [disabled]="clueLoading || !currentClue"
+          />
+
+          <button
+            class="primary-button full-button"
+            (click)="checkAnswer()"
+            [disabled]="clueLoading || !currentClue"
+          >
+            {{ clueLoading ? 'Checking answer...' : 'Check answer' }}
+            <span *ngIf="!clueLoading">→</span>
+          </button>
+        </ng-container>
+      </div>
+
+      <p class="feedback" *ngIf="feedback">{{ feedback }}</p>
+    </section>
+  </div>
+
+  <!-- Separate QR popup -->
+  <div
+    class="qr-popup-backdrop"
+    *ngIf="showQrPopup && selectedAdventure"
+    (click)="closeQrPopup()"
+  >
+    <section
+      class="qr-popup"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Adventure QR code"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="qr-popup-close"
+        type="button"
+        aria-label="Close QR code"
+        (click)="closeQrPopup()"
+      >
+        ×
+      </button>
+
+      <app-qr-code
+        [huntTitle]="selectedAdventure.title"
+        [huntUrl]="selectedHuntUrl"
+      ></app-qr-code>
+    </section>
+  </div>
+
+  <footer>
+    <span class="brand">
+      <span class="brand-mark">Q</span>
+      questify<span class="brand-dot">.</span>
+    </span>
+
+    <span>Find the fun hiding in plain sight.</span>
+  </footer>
+</div>

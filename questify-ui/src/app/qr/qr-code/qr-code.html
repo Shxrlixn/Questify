@@ -1,0 +1,32 @@
+<section class="qr-card">
+  <h3>QR Code</h3>
+  <p class="hunt-title">{{ huntTitle }}</p>
+
+  <div class="qr-content">
+    <p *ngIf="loading">Generating QR code...</p>
+
+    <img
+      *ngIf="qrImage"
+      [src]="qrImage"
+      [alt]="'QR code for ' + huntTitle"
+      class="qr-image"
+    />
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+  </div>
+
+  <p class="instruction" *ngIf="qrImage">
+    Scan this code to open the hunt.
+  </p>
+
+  <a
+    *ngIf="qrImage"
+    [href]="qrImage"
+    [download]="huntTitle + '-qr.png'"
+    class="download-button"
+  >
+    Download QR
+  </a>
+</section>
