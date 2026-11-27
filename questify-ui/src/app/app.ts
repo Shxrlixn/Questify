@@ -50,7 +50,7 @@ type AnswerResponse = {
   styleUrl: './app.css',
 })
 export class App implements OnInit {
-  private readonly apiUrl = 'http://localhost:4000';
+  private readonly apiUrl = 'https://questify-production-4741bb9e.up.railway.app';
 
   constructor(
     private readonly http: HttpClient,
